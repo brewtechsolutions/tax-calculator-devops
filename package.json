@@ -1,0 +1,20 @@
+{
+  "name": "tax-calculator",
+  "version": "1.0.0",
+  "description": "Tax Calculator static web app packaged with Docker and a Tekton pipeline (IBM Cloud Native Development, DevOps & Agile).",
+  "main": "taxCalculator.js",
+  "scripts": {
+    "test": "jasmine"
+  },
+  "keywords": [
+    "tax-calculator",
+    "docker",
+    "tekton",
+    "devops"
+  ],
+  "license": "MIT",
+  "private": true,
+  "devDependencies": {
+    "jasmine": "^7.0.0"
+  }
+}

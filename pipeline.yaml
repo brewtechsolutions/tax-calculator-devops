@@ -1,0 +1,72 @@
+apiVersion: tekton.dev/v1beta1
+kind: Pipeline
+metadata:
+  name: tax-calculator-pipeline
+  labels:
+    app.kubernetes.io/name: tax-calculator
+    app.kubernetes.io/component: pipeline
+spec:
+  description: Install dependencies, run the Jasmine tests and build the Tax Calculator container image
+  params:
+    - name: repo-url
+      type: string
+      description: The git repository holding the Tax Calculator source code
+      default: https://github.com/brewtechsolutions/tax-calculator-devops
+    - name: image-registry
+      type: string
+      description: The container registry the built image is pushed to
+      default: localhost:5000
+    - name: image-name
+      type: string
+      description: The name of the container image
+      default: tax-calculator
+    - name: image-tag
+      type: string
+      description: The tag of the container image
+      default: 1.0
+  workspaces:
+    - name: source
+      description: Workspace holding the Tax Calculator source code
+  tasks:
+    - name: npminstall
+      taskRef:
+        name: npm-install
+      params:
+        - name: npm-install-command
+          value: npm install
+      workspaces:
+        - name: source
+          workspace: source
+    - name: tests
+      taskRef:
+        name: jasmine-tests
+      runAfter:
+        - npminstall
+      params:
+        - name: jasmine-command
+          value: npx jasmine
+      workspaces:
+        - name: source
+          workspace: source
+    - name: build
+      taskRef:
+        name: build-image
+      runAfter:
+        - tests
+      params:
+        - name: image-registry
+          value: $(params.image-registry)
+        - name: image-name
+          value: $(params.image-name)
+        - name: image-tag
+          value: $(params.image-tag)
+      workspaces:
+        - name: source
+          workspace: source
+  finally:
+    - name: cleanup
+      taskRef:
+        name: cleanup-workspace
+      workspaces:
+        - name: source
+          workspace: source

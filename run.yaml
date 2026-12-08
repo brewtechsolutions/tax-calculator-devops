@@ -1,0 +1,25 @@
+apiVersion: tekton.dev/v1beta1
+kind: PipelineRun
+metadata:
+  name: tax-calculator-run
+  labels:
+    app.kubernetes.io/name: tax-calculator
+    app.kubernetes.io/component: pipelinerun
+spec:
+  pipelineRef:
+    name: tax-calculator-pipeline
+  params:
+    - name: repo-url
+      value: https://github.com/brewtechsolutions/tax-calculator-devops
+    - name: image-registry
+      value: localhost:5000
+    - name: image-name
+      value: tax-calculator
+    - name: image-tag
+      value: 1.0
+  workspaces:
+    - name: source
+      persistentVolumeClaim:
+        claimName: tax-calculator-source-pvc
+  taskRunTemplate:
+    serviceAccountName: tekton-builder

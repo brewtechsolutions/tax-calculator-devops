@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tax Calculator</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <h1>Tax Calculator</h1>
+      <p class="tagline">Work out the tax owed on an income at a given tax rate.</p>
+    </header>
+
+    <section class="card" aria-labelledby="calculator-heading">
+      <h2 id="calculator-heading" class="visually-hidden">Tax calculation</h2>
+
+      <form id="tax-form" novalidate>
+        <div class="field">
+          <label for="income">Annual income</label>
+          <div class="input-wrap">
+            <span class="prefix" aria-hidden="true">$</span>
+            <input type="number" id="income" name="income" step="0.01" min="0"
+                   placeholder="e.g. 50000" autocomplete="off" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="taxRate">Tax rate (%)</label>
+          <div class="input-wrap">
+            <input type="number" id="taxRate" name="taxRate" step="0.01" min="0"
+                   placeholder="e.g. 20" autocomplete="off" required>
+            <span class="suffix" aria-hidden="true">%</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="calculateBtn" class="btn btn-primary">Calculate tax</button>
+          <button type="button" id="resetBtn" class="btn btn-ghost">Reset</button>
+        </div>
+      </form>
+
+      <div class="result" id="result" role="status" aria-live="polite">
+        <span class="result-label">Tax amount</span>
+        <span class="result-value" id="resultValue">$0.00</span>
+      </div>
+
+      <p class="error" id="error" role="alert" hidden></p>
+    </section>
+
+    <footer class="footer">
+      <p>Built for the IBM <em>Cloud Native Development, DevOps &amp; Agile</em> final project.</p>
+    </footer>
+  </main>
+
+  <script src="taxCalculator.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
